@@ -1,0 +1,35 @@
+name: Release veröffentlichen
+
+# Eine neue Version kommt als Zweig "upload" mit Windboard.apk und release/tag, release/titel, release/notizen.md.
+# Der Workflow legt daraus das Release an (Autor: github-actions) und löscht den Zweig wieder.
+on:
+  push:
+    branches: [upload]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: upload
+      - name: Release anlegen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          TAG=$(head -c 40 release/tag | tr -d '\r\n')
+          TITEL=$(head -c 80 release/titel | tr -d '\r\n')
+          echo "$TAG" | grep -qE '^v[0-9][0-9.]*-[0-9]+$' || { echo "Ungültiger Tag: $TAG"; exit 1; }
+          test -s Windboard.apk
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Release $TAG gibt es schon"
+          else
+            gh release create "$TAG" Windboard.apk --title "$TITEL" --notes-file release/notizen.md --target main
+          fi
+      - name: Zweig upload löschen
+        if: always()
+        run: git push origin --delete upload || true
