@@ -78,4 +78,5 @@ Bildschirm nicht frei einschalten.
 
 ## Datenquellen
 Wetterdaten: [Open-Meteo.com](https://open-meteo.com) · Radar: [RainViewer](https://www.rainviewer.com) ·
+Regen-Vorhersage (Alpenraum): [GeoSphere Austria](https://data.hub.geosphere.at) (CC BY 4.0) ·
 Karte: © [OpenStreetMap](https://www.openstreetmap.org/copyright)-Mitwirkende
